@@ -22,14 +22,15 @@ pub fn solve(
     solution: Solution,
     input: []const u8,
 ) !void {
+    const trimmed_input = std.mem.trimEnd(u8, input, "\n");
     var output_buffer: [1_024]u8 = undefined;
     var stdout = std.Io.File.stdout().writer(io, &output_buffer);
     const writer = &stdout.interface;
 
     if (readSolutionPart(args, writer)) |solution_part|
         switch (solution_part) {
-            .one => try solution.part_one(allocator, writer, input),
-            .two => try solution.part_two(allocator, writer, input),
+            .one => try solution.part_one(allocator, writer, trimmed_input),
+            .two => try solution.part_two(allocator, writer, trimmed_input),
         };
 
     _ = try writer.write("\n");
